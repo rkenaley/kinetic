@@ -1,0 +1,54 @@
+name: Kinetic CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build C++17, C99 ABI & Shared Library
+        run: cmake --build build --config Release
+
+      - name: Run C++17 & C99 ABI tests
+        run: ctest --test-dir build --build-config Release --output-on-failure --verbose
+
+      - name: Run Python ctypes binding tests
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            KINETIC_LIB_PATH="$(pwd)/build/Release/kinetic.dll" python bindings/python/test_kinetic.py -v
+          elif [ "${{ runner.os }}" = "macOS" ]; then
+            KINETIC_LIB_PATH="$(pwd)/build/libkinetic.dylib" python3 bindings/python/test_kinetic.py -v
+          else
+            KINETIC_LIB_PATH="$(pwd)/build/libkinetic.so" python3 bindings/python/test_kinetic.py -v
+          fi
+
+      - name: Run WebAssembly tests in Node.js
+        run: node tests/test_wasm.mjs
+
+      - name: Smoke-test host simulator
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            ./build/Release/kinetic_sim.exe --scenario nxl
+            ./build/Release/kinetic_sim.exe --scenario eye-fault
+          else
+            ./build/kinetic_sim --scenario nxl
+            ./build/kinetic_sim --scenario eye-fault
+          fi

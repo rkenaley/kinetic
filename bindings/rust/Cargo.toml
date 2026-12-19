@@ -1,0 +1,10 @@
+[package]
+name = "kinetic-board"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Safe Rust FFI bindings for the Kinetic open-source paintball marker firmware C ABI"
+
+[lib]
+name = "kinetic_board"
+path = "src/lib.rs"

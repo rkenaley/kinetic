@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Kinetic Open-Source Paintball",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-c6-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_trig", "top": 40, "left": -150, "attrs": { "color": "blue", "label": "TRIGGER" } },
+    { "type": "wokwi-slide-switch", "id": "sw_eye", "top": 120, "left": -150, "attrs": { "label": "EYE_BALL" } },
+    { "type": "wokwi-slide-switch", "id": "sw_lock", "top": 190, "left": -150, "attrs": { "label": "TOURNEY_LOCK" } },
+    { "type": "wokwi-led", "id": "led_sol", "top": 20, "left": 210, "attrs": { "color": "orange", "label": "SMC_SOLENOID" } },
+    { "type": "wokwi-resistor", "id": "r_sol", "top": 70, "left": 180, "attrs": { "value": "330" } },
+    { "type": "wokwi-led", "id": "led_eye_tx", "top": 120, "left": 210, "attrs": { "color": "red", "label": "IR_TX" } },
+    { "type": "wokwi-resistor", "id": "r_tx", "top": 170, "left": 180, "attrs": { "value": "330" } },
+    { "type": "wokwi-rgb-led", "id": "rgb1", "top": 230, "left": 210, "attrs": { "common": "cathode" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "btn_trig:1.r", "esp:3", "blue", [] ],
+    [ "btn_trig:2.r", "esp:GND.1", "black", [] ],
+    [ "sw_eye:2", "esp:2", "green", [] ],
+    [ "sw_eye:3", "esp:GND.1", "black", [] ],
+    [ "sw_eye:1", "esp:3V3", "red", [] ],
+    [ "sw_lock:2", "esp:6", "purple", [] ],
+    [ "sw_lock:1", "esp:GND.1", "black", [] ],
+    [ "sw_lock:3", "esp:3V3", "red", [] ],
+    [ "esp:4", "r_sol:1", "orange", [] ],
+    [ "r_sol:2", "led_sol:A", "orange", [] ],
+    [ "led_sol:C", "esp:GND.2", "black", [] ],
+    [ "esp:5", "r_tx:1", "red", [] ],
+    [ "r_tx:2", "led_eye_tx:A", "red", [] ],
+    [ "led_eye_tx:C", "esp:GND.2", "black", [] ],
+    [ "esp:18", "rgb1:R", "red", [] ],
+    [ "esp:19", "rgb1:G", "green", [] ],
+    [ "esp:20", "rgb1:B", "blue", [] ],
+    [ "rgb1:COM", "esp:GND.2", "black", [] ]
+  ]
+}

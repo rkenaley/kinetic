@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kinetic — Paintball Board Simulator &amp; Configurator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>KINETIC v1</h1>
+      <p data-i18n="subtitle">Open-Source C++17 Firmware • WebAssembly Live Board &amp; 5V SMC Solenoid Simulator</p>
+    </div>
+    <div class="top-controls">
+      <div class="control-chip">
+        <span id="connBadge" class="conn-badge">WASM SIM</span>
+        <button id="connSerialBtn" data-i18n="connSerial">Connect USB</button>
+        <button id="connBleBtn" data-i18n="connBle">Connect BLE</button>
+        <button id="connDiscBtn" data-i18n="connDisconnect" hidden>Disconnect</button>
+      </div>
+      <div class="control-chip">
+        <label for="langSel" data-i18n="langLabel">Language</label>
+        <select id="langSel">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="pt">PT</option>
+        </select>
+      </div>
+      <div class="control-chip">
+        <label for="profileSel" data-i18n="profileLabel">Profile</label>
+        <select id="profileSel">
+          <option value="0">0: NXL 10.2</option>
+          <option value="1">1: Rec Semi 10.0</option>
+          <option value="2">2: Cold Weather</option>
+          <option value="3">3: Mech Telemetry</option>
+        </select>
+      </div>
+      <button id="tourneyLockBtn">Tournament Lock: UNLOCKED</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section>
+      <div class="card">
+        <h2 data-i18n="virtualMarker">Virtual Marker &amp; SMC 5V Solenoid</h2>
+        <div class="oled-row">
+          <div class="oled-bezel" id="oledScreen">Loading kinetic.wasm...</div>
+          <div class="led-well">
+            <div class="led-dot" id="ledDot"></div>
+            <span>LED</span>
+          </div>
+        </div>
+
+        <button class="trigger-btn" id="triggerBtn" data-i18n="triggerBtn">PULL TRIGGER (Hold Spacebar)</button>
+
+        <div class="btn-row">
+          <button id="bounceBtn" data-i18n="injectBounce">Inject 1ms Bounce</button>
+        </div>
+
+        <div class="btn-row">
+          <span class="hint" data-i18n="walkPrefix">Auto-Walk:</span>
+          <button data-walk="4.5">4.5 BPS</button>
+          <button data-walk="5.2">5.2 BPS</button>
+          <button data-walk="6.5">6.5 BPS</button>
+          <button data-walk="12">12 BPS</button>
+          <button data-walk="0" data-i18n="walkStop">Stop Walk</button>
+        </div>
+
+        <div class="field">
+          <label for="loaderSel" data-i18n="loaderMode">Hopper / Breech Mode</label>
+          <select id="loaderSel">
+            <option value="force" data-i18n="loaderForce">Force-Fed (22 BPS)</option>
+            <option value="gravity" data-i18n="loaderGravity">Gravity (9 BPS)</option>
+            <option value="empty" data-i18n="loaderEmpty">Empty Hopper</option>
+            <option value="fault" data-i18n="loaderFault">Stuck / Dirty Eye Fault</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="eyeHwSel" data-i18n="eyeType">Eye Sensor</label>
+          <select id="eyeHwSel">
+            <option value="0" data-i18n="eyeDigital">Break-Beam Digital</option>
+            <option value="1" data-i18n="eyeAnalog">Reflective ADC + Sunlight</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span data-i18n="batteryMv">Battery Rail (mV)</span>
+          <input type="range" id="battRange" min="2800" max="4200" step="50" value="4000" />
+          <span id="battVal">4000 mV</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="sunlightBtn" data-i18n="sunlightToggle">Simulate Bright Sunlight</button>
+        </div>
+        <p class="hint" data-i18n="smcRail">SMC 5V Pilot Coil: R=30 Ω, L=4 mH (~167 mA @ 100%)</p>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="cliTitle">Live Serial / BLE Console</h2>
+        <div class="cli-box" id="cliLog"></div>
+        <div class="cli-input-row">
+          <input type="text" id="cliInput" placeholder="GET TELEM | SET dwell_tenths_ms 110" />
+          <button id="cliSendBtn" data-i18n="sendCmd">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>
+          <span data-i18n="oscilloscope">4-Channel Logic &amp; SMC Solenoid Current Scope</span>
+          <span>
+            <button id="pauseScopeBtn" data-i18n="pauseScope">Pause</button>
+            <button id="clearScopeBtn" data-i18n="clearScope">Clear</button>
+          </span>
+        </h2>
+        <div class="scope-legend">
+          <span><i class="dot" style="background:#38bdf8"></i><span data-i18n="chTrig">Trigger (Raw / Debounced)</span></span>
+          <span><i class="dot" style="background:#22c55e"></i><span data-i18n="chEye">Eye Beam (Ball Present)</span></span>
+          <span><i class="dot" style="background:#f59e0b"></i><span data-i18n="chPwm">Solenoid PWM Gate (%)</span></span>
+          <span><i class="dot" style="background:#a855f7"></i><span data-i18n="chCur">SMC Coil Current (mA)</span></span>
+        </div>
+        <canvas id="scope" width="900" height="260"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span data-i18n="tuningTitle">Planet Eclipse-Grade Tuning</span>
+          <span>
+            <button id="resetBtn" data-i18n="resetDefaults">Factory Reset</button>
+            <button id="exportBtn" data-i18n="exportJson">Export JSON</button>
+            <button id="importBtn" data-i18n="importJson">Import JSON</button>
+            <input type="file" id="importFile" accept=".json" hidden />
+          </span>
+        </h2>
+        <div class="param-groups" id="paramGroups"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./i18n.js"></script>
+  <script src="./transport.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

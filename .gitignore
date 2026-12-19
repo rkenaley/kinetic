@@ -1,0 +1,27 @@
+# Reference repositories (GPLv3/LGPLv3/GPLv2/unlicensed third-party code - keep clean-room!)
+references/
+
+# Build artifacts & dependencies
+build/
+.pio/
+__pycache__/
+*.pyc
+.cmake/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.lib
+*.elf
+*.hex
+*.bin
+*.uf2
+*.map
+*.lst
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
