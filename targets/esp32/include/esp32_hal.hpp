@@ -31,9 +31,11 @@ private:
     TriggerInputType trig_type_ = TriggerInputType::Microswitch;
     EyeHardwareType eye_hw_ = EyeHardwareType::BreakBeamDigital;
     bool eye_ambient_cancel_ = true;
+    bool sensor_modes_initialized_ = false;
 
     bool last_solenoid_active_ = false;
     uint8_t last_pwm_pct_ = 0U;
+    volatile bool emergency_cutoff_fired_ = false;
     void* off_timer_ = nullptr;  // esp_timer_handle_t
 };
 

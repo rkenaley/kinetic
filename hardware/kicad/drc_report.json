@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-20T17:38:13",
+    "date": "2026-12-20T18:05:09",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -42,7 +42,7 @@
                         "x": 102.2,
                         "y": 102.5
                     },
-                    "uuid": "ea631f4e-8a1b-4cc7-b440-f72fe518080d"
+                    "uuid": "0ae5c2cc-4859-4bbd-a362-70b4d1d506d1"
                 }
             ],
             "severity": "warning",
@@ -57,7 +57,7 @@
                         "x": 123.8,
                         "y": 102.5
                     },
-                    "uuid": "cb917be4-3d9e-4d39-9f41-7e01fd801c67"
+                    "uuid": "5e5dbe5a-ca6e-4b96-94bb-bd9c74765ef7"
                 }
             ],
             "severity": "warning",
@@ -72,7 +72,7 @@
                         "x": 113.0,
                         "y": 111.5
                     },
-                    "uuid": "bf39d696-ec64-44f1-b691-e19d95ca599a"
+                    "uuid": "01d1d922-b031-4aec-8bf1-25b0ec455dad"
                 }
             ],
             "severity": "warning",
@@ -87,7 +87,7 @@
                         "x": 123.7,
                         "y": 111.2
                     },
-                    "uuid": "9512ee39-8f61-43b1-b4b8-2a6f417d7b99"
+                    "uuid": "c849942e-c706-41b1-956a-215f3063f8f2"
                 }
             ],
             "severity": "warning",
@@ -102,7 +102,7 @@
                         "x": 123.7,
                         "y": 117.2
                     },
-                    "uuid": "da6f692b-70e0-435a-a248-1be9ef79f69c"
+                    "uuid": "11eb744c-c51b-4e93-b741-29b734d4c3da"
                 }
             ],
             "severity": "warning",
@@ -115,9 +115,9 @@
                     "description": "Footprint R5",
                     "pos": {
                         "x": 102.6,
-                        "y": 105.6
+                        "y": 105.4
                     },
-                    "uuid": "d9693aeb-22a7-4763-833e-e31826680a8b"
+                    "uuid": "9c04f23c-8646-4930-b2a2-8b0fc30170d0"
                 }
             ],
             "severity": "warning",
@@ -130,9 +130,9 @@
                     "description": "Footprint R6",
                     "pos": {
                         "x": 102.6,
-                        "y": 109.6
+                        "y": 108.8
                     },
-                    "uuid": "56ec3ac0-e1e5-4acb-bc6a-a6c75b9a4db3"
+                    "uuid": "77a3ce35-f25c-4f3c-97d0-b4465201cad4"
                 }
             ],
             "severity": "warning",
@@ -145,9 +145,24 @@
                     "description": "Footprint R4",
                     "pos": {
                         "x": 102.6,
-                        "y": 113.8
+                        "y": 112.2
                     },
-                    "uuid": "5af4f9d0-b809-4c12-86ce-8fd544dbf7f1"
+                    "uuid": "62a32b41-4a58-4a27-9c42-02822a944686"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint C7",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 115.4
+                    },
+                    "uuid": "eb159659-4a35-408a-a1f1-e85258ad5508"
                 }
             ],
             "severity": "warning",
@@ -160,9 +175,24 @@
                     "description": "Footprint R9",
                     "pos": {
                         "x": 102.6,
-                        "y": 118.0
+                        "y": 118.6
                     },
-                    "uuid": "c851839f-dc34-4d63-bc0f-0f001cfad16b"
+                    "uuid": "d53efefc-d819-48e6-bb70-0f652464ce03"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint C8",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 121.6
+                    },
+                    "uuid": "a728905a-9a39-4214-8b71-ff3193cdebe0"
                 }
             ],
             "severity": "warning",
@@ -175,9 +205,9 @@
                     "description": "Footprint JP1",
                     "pos": {
                         "x": 102.8,
-                        "y": 123.6
+                        "y": 124.4
                     },
-                    "uuid": "872cb4a3-d525-4e7a-9389-28607dc5015a"
+                    "uuid": "0a29e10a-8dcc-4d0e-b23e-f9688f671f8a"
                 }
             ],
             "severity": "warning",
@@ -190,9 +220,9 @@
                     "description": "Footprint C1",
                     "pos": {
                         "x": 102.8,
-                        "y": 127.0
+                        "y": 127.4
                     },
-                    "uuid": "4f5164af-dc70-4d0a-a493-231c2be08d7f"
+                    "uuid": "4ba64801-6546-4d80-accb-a36c40af1b39"
                 }
             ],
             "severity": "warning",
@@ -207,7 +237,7 @@
                         "x": 108.0,
                         "y": 124.8
                     },
-                    "uuid": "bf7a6f2e-7831-4e6a-8490-ee5b58e67c2a"
+                    "uuid": "c628b6b1-0fc7-4f7b-b314-f41175d67045"
                 }
             ],
             "severity": "warning",
@@ -222,7 +252,7 @@
                         "x": 113.8,
                         "y": 124.8
                     },
-                    "uuid": "9db59838-9b8a-4968-88ca-7bc5445cbe7b"
+                    "uuid": "19bd0256-5f81-4693-bb40-dfd1623a97ee"
                 }
             ],
             "severity": "warning",
@@ -237,7 +267,7 @@
                         "x": 120.2,
                         "y": 124.8
                     },
-                    "uuid": "6fd27530-1c8e-4c4f-9ee1-6ff77313a70e"
+                    "uuid": "99183854-3ad9-46f0-b08d-b460ba3d78f5"
                 }
             ],
             "severity": "warning",
@@ -252,7 +282,7 @@
                         "x": 108.0,
                         "y": 128.4
                     },
-                    "uuid": "82b3b97c-4ecb-4315-b981-0c9514522391"
+                    "uuid": "677c1932-4091-46ad-b361-abf4079a2039"
                 }
             ],
             "severity": "warning",
@@ -267,7 +297,7 @@
                         "x": 120.2,
                         "y": 128.2
                     },
-                    "uuid": "3c0cb922-b9f3-45a5-bbe4-65c1e4d1eecd"
+                    "uuid": "c77da7f0-6e00-41b9-9411-e9cb24c88fac"
                 }
             ],
             "severity": "warning",
@@ -282,7 +312,7 @@
                         "x": 113.8,
                         "y": 127.6
                     },
-                    "uuid": "98d89c67-3c79-461c-982d-c5e62824c7cb"
+                    "uuid": "47ba654c-7a88-4fbd-ac57-ec99653a98e2"
                 }
             ],
             "severity": "warning",
@@ -297,7 +327,7 @@
                         "x": 113.8,
                         "y": 129.8
                     },
-                    "uuid": "d600fb8d-726a-43be-ab37-7e6fdf62b695"
+                    "uuid": "30eb28da-1458-4951-bae9-724f49878f18"
                 }
             ],
             "severity": "warning",
@@ -312,7 +342,7 @@
                         "x": 102.6,
                         "y": 130.6
                     },
-                    "uuid": "8b3ece24-233f-4075-8f15-2b5022c5a8c2"
+                    "uuid": "c6fb5d3b-b9b4-468e-ae4c-0bdedaa5fec2"
                 }
             ],
             "severity": "warning",
@@ -327,7 +357,7 @@
                         "x": 102.6,
                         "y": 133.0
                     },
-                    "uuid": "9c22e509-afdc-4737-9c23-1b82662ccdcb"
+                    "uuid": "6d1f364b-1f37-4a61-b4e8-0f4b152c6790"
                 }
             ],
             "severity": "warning",
@@ -342,7 +372,7 @@
                         "x": 107.2,
                         "y": 132.0
                     },
-                    "uuid": "48403b40-6929-4c1a-ad7c-dd020a652de6"
+                    "uuid": "665d2ef1-3a97-4c53-80b5-b1e34729ad38"
                 }
             ],
             "severity": "warning",
@@ -357,7 +387,7 @@
                         "x": 113.5,
                         "y": 132.4
                     },
-                    "uuid": "262536d3-844a-48fb-83de-f42a3c226f8c"
+                    "uuid": "a17cc199-2aee-478d-a910-9f80d7cb2730"
                 }
             ],
             "severity": "warning",
@@ -372,7 +402,7 @@
                         "x": 119.8,
                         "y": 131.0
                     },
-                    "uuid": "6a1eaee1-c79b-4d66-ab13-552920d40a5d"
+                    "uuid": "14012637-d68e-4f24-89fd-a0ef1a5510d5"
                 }
             ],
             "severity": "warning",
@@ -387,7 +417,7 @@
                         "x": 123.6,
                         "y": 129.6
                     },
-                    "uuid": "5701e3de-6478-4e18-8556-b6c48c4283cd"
+                    "uuid": "2d10a271-0139-4507-9ca1-08c0648e0362"
                 }
             ],
             "severity": "warning",
@@ -402,7 +432,7 @@
                         "x": 123.6,
                         "y": 132.0
                     },
-                    "uuid": "3ceb4eed-01fa-42e1-ab7f-814769072dfe"
+                    "uuid": "02a182d0-e28d-49f5-bc84-c391a199a2fe"
                 }
             ],
             "severity": "warning",
@@ -417,7 +447,7 @@
                         "x": 119.8,
                         "y": 133.4
                     },
-                    "uuid": "86fb4438-6417-4087-8176-84d8fadd3ee7"
+                    "uuid": "83f3ad5c-539f-484b-990a-eaf34c8656dc"
                 }
             ],
             "severity": "warning",
@@ -432,7 +462,7 @@
                         "x": 104.8,
                         "y": 136.6
                     },
-                    "uuid": "b07f43c3-388e-4c61-b6e8-01206eb5a7ab"
+                    "uuid": "0c3a302d-79bb-43b7-a653-de582c27605f"
                 }
             ],
             "severity": "warning",
@@ -447,7 +477,7 @@
                         "x": 113.0,
                         "y": 136.6
                     },
-                    "uuid": "20965721-285c-4d5d-ab73-9c40bdb70cfd"
+                    "uuid": "d98d466d-cfa1-48ea-bdc2-452ec35ae09d"
                 }
             ],
             "severity": "warning",
@@ -462,7 +492,7 @@
                         "x": 121.0,
                         "y": 136.6
                     },
-                    "uuid": "7c35091c-9f16-49f2-bfe1-a12b5144e6d6"
+                    "uuid": "2d2866ea-10fa-4d23-813e-5d760971136c"
                 }
             ],
             "severity": "warning",
@@ -477,7 +507,7 @@
                         "x": 104.5,
                         "y": 140.8
                     },
-                    "uuid": "4fd3d58e-48d7-4b56-8311-7659f20091dc"
+                    "uuid": "756b3bab-4a08-46a2-9573-b0eb47f2cd95"
                 }
             ],
             "severity": "warning",
@@ -492,7 +522,7 @@
                         "x": 112.5,
                         "y": 140.8
                     },
-                    "uuid": "abf6633d-2ddc-41b1-b853-d6d290853d92"
+                    "uuid": "08fa8f5f-dc98-43c6-901b-448c272b20af"
                 }
             ],
             "severity": "warning",
@@ -507,7 +537,7 @@
                         "x": 121.0,
                         "y": 140.8
                     },
-                    "uuid": "36eff2f8-df0c-4d05-84fb-f27eca330a0c"
+                    "uuid": "dc9306a0-99b9-4435-868d-04a5ef35980e"
                 }
             ],
             "severity": "warning",

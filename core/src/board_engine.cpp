@@ -1,5 +1,7 @@
 #include "kinetic/board_engine.hpp"
 
+#include <cstring>
+
 namespace kinetic {
 
 void BoardEngine::init(TimestampUs now_us) {
@@ -234,8 +236,17 @@ size_t BoardEngine::handle_command(TimestampUs now_us,
         now_us,
         config_dirty_,
     };
+    const uint8_t prev_profile = config_.active_profile_index();
     const size_t n = process_command_line(cmd_line, ctx, out_buf, out_cap);
     config_dirty_ = ctx.config_dirty;
+    if (n >= 2U && std::strncmp(out_buf, "OK", 2) == 0) {
+        const bool reset_cmd =
+            (cmd_line != nullptr && std::strstr(cmd_line, "RESET DEFAULTS") != nullptr);
+        if (reset_cmd || config_.active_profile_index() != prev_profile) {
+            fire_mode_.reset();
+            eyes_.reset(config_.effective_profile(last_tourney_lock_));
+        }
+    }
     (void)cfg;
     return n;
 }

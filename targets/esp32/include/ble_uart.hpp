@@ -19,8 +19,6 @@ public:
 
 private:
     bool connected_ = false;
-    friend class ServerCallbacks;
-    friend class RxCallbacks;
 };
 
 }  // namespace kinetic::esp32

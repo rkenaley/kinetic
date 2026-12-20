@@ -90,7 +90,8 @@ size_t process_command_line(const char* cmd_line,
             "\"kick_shots\":%u,\"kick_bps\":%u,\"sustain_bps\":%u,\"restart_ms\":%u,"
             "\"pull_tm\":%u,\"rel_tm\":%u,\"debounce\":%u,\"slow_db\":%u,\"cycle_inhibit\":%u,"
             "\"eye_mode\":%u,\"eye_hw\":%u,\"empty_tm\":%u,\"bip\":%u,"
-            "\"dwell\":%u,\"fsdo_dwell\":%u,\"fsdo_idle_s\":%u,\"peak_hold\":%u}\n",
+            "\"dwell\":%u,\"fsdo_dwell\":%u,\"fsdo_idle_s\":%u,"
+            "\"peak_hold\":%u,\"peak_tm\":%u,\"hold_duty\":%u}\n",
             static_cast<unsigned>(ctx.config.active_profile_index()),
             eff.name,
             ctx.tourney_lock ? 1U : 0U,
@@ -113,7 +114,9 @@ size_t process_command_line(const char* cmd_line,
             static_cast<unsigned>(eff.dwell_tenths_ms),
             static_cast<unsigned>(eff.fsdo_dwell_tenths_ms),
             static_cast<unsigned>(eff.fsdo_idle_sec),
-            eff.peak_hold_enable ? 1U : 0U);
+            eff.peak_hold_enable ? 1U : 0U,
+            static_cast<unsigned>(eff.peak_time_tenths_ms),
+            static_cast<unsigned>(eff.hold_duty_pct));
         return (n < 0) ? 0U : ((static_cast<size_t>(n) >= out_cap) ? (out_cap - 1U) : static_cast<size_t>(n));
     }
 
@@ -123,7 +126,8 @@ size_t process_command_line(const char* cmd_line,
             out_buf, out_cap,
             "{\"shots\":%lu,\"lifetime\":%lu,\"live_bps\":%u,\"peak_bps\":%u,"
             "\"trig\":%u,\"ramp\":%u,\"ball\":%u,\"eye_health\":%u,"
-            "\"eye_sig\":%ld,\"batt_mv\":%u,\"timer_s\":%u,\"fault\":%u}\n",
+            "\"eye_sig\":%ld,\"batt_mv\":%u,\"timer_s\":%u,\"fault\":%u,"
+            "\"mode\":%u,\"profile\":%u}\n",
             static_cast<unsigned long>(ctx.telemetry.session_shots()),
             static_cast<unsigned long>(ctx.config.lifetime_shots()),
             static_cast<unsigned>(ctx.telemetry.live_shot_bps_tenths(ctx.now_us)),
@@ -135,7 +139,9 @@ size_t process_command_line(const char* cmd_line,
             static_cast<long>(ctx.eyes.last_signal_delta()),
             static_cast<unsigned>(ctx.telemetry.last_battery_mv()),
             static_cast<unsigned>(ctx.telemetry.game_timer_remaining_sec(ctx.now_us)),
-            static_cast<unsigned>(ctx.telemetry.last_fault()));
+            static_cast<unsigned>(ctx.telemetry.last_fault()),
+            static_cast<unsigned>(eff.fire_mode),
+            static_cast<unsigned>(ctx.config.active_profile_index()));
         return (n < 0) ? 0U : ((static_cast<size_t>(n) >= out_cap) ? (out_cap - 1U) : static_cast<size_t>(n));
     }
 

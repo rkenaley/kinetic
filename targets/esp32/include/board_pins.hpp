@@ -4,7 +4,8 @@
 
 namespace kinetic::esp32 {
 
-// Pin map for Kinetic v1 single-solenoid open-bolt (5V SMC pilot solenoid default).
+// Pin map for Kinetic v1 single-solenoid open-bolt (3V/5V/6V SMC pilot solenoid;
+// Variant A default: 3VDC S070B-R on 1S 3.7V LiPo with Peak-and-Hold PWM).
 // Uses low-side N-MOSFET gate drive with external 10k pulldown + Schottky flyback diode.
 
 #if defined(KINETIC_BOARD_DEVKITC6)
@@ -23,20 +24,22 @@ constexpr int kPinBuzzer = 21;
 constexpr int kPinI2cSda = 22;
 constexpr int kPinI2cScl = 23;
 #else
-// Seeed Studio XIAO ESP32-C6 (21 x 17.5 mm, USB-C, BLE 5.3 + Wi-Fi 6, 1S LiPo charger)
+// Seeed Studio XIAO ESP32-C6 (21 x 17.8 mm, USB-C, BLE 5.3 + Wi-Fi 6, 1S LiPo charger)
 // Physical mapping: D0=GPIO0, D1=GPIO1, D2=GPIO2, D3=GPIO21, D4=GPIO22, D5=GPIO23,
-//                   D6=GPIO16, D7=GPIO17, D8=GPIO19, D9=GPIO20, D10=GPIO18
+//                   D6=GPIO16 (UART0 TX - kept NC so ROM boot logs never glitch hardware!),
+//                   D7=GPIO17, D8=GPIO19, D9=GPIO20, D10=GPIO18
 constexpr int kPinBattAdc = 0;       // D0 (ADC1_CH0) — 100k/100k divider from 1S LiPo
 constexpr int kPinEyeRx = 1;         // D1 (ADC1_CH1) — break-beam digital OR reflective analog
 constexpr int kPinTrigger = 2;       // D2 (ADC1_CH2) — microswitch/optical/Hall trigger (active LOW)
-constexpr int kPinSolenoid = 16;     // D6 (PWM/LEDC) — MOSFET gate (external 10k pulldown!)
-constexpr int kPinEyeTx = 17;        // D7 — pulsed IR emitter LED (via 100-220 ohm resistor)
-constexpr int kPinTourneyLock = 18;  // D10 — recessed lock switch/jumper (active LOW)
-constexpr int kPinPowerBtn = 19;     // D8 — power / menu button (active LOW)
-constexpr int kPinBuzzer = 20;       // D9 — optional passive piezo buzzer
-constexpr int kPinLedStatus = 15;    // XIAO built-in user LED (active LOW)
+constexpr int kPinBuzzer = 21;       // D3 — optional passive piezo buzzer (safe for <10us reset blip)
 constexpr int kPinI2cSda = 22;       // D4 — optional 128x32 SSD1306 OLED SDA
 constexpr int kPinI2cScl = 23;       // D5 — optional 128x32 SSD1306 OLED SCL
+// D6 (GPIO16 / U0TXD) intentionally unused to prevent ROM bootloader TX glitch on solenoid/IO.
+constexpr int kPinEyeTx = 17;        // D7 — pulsed IR emitter LED (via 150 ohm resistor)
+constexpr int kPinPowerBtn = 19;     // D8 — power / menu button (active LOW)
+constexpr int kPinSolenoid = 20;     // D9 (PWM/LEDC) — MOSFET gate (external 10k pulldown, zero boot log!)
+constexpr int kPinTourneyLock = 18;  // D10 — recessed lock switch/jumper (active LOW)
+constexpr int kPinLedStatus = 15;    // XIAO built-in user LED (active LOW)
 #endif
 
 // Active polarity configuration

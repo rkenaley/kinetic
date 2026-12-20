@@ -53,7 +53,7 @@
   let sunlight = false;
   let scopePaused = false;
 
-  // Virtual SMC 5V pilot coil (R=30 Ohm, L=4 mH, tau=133 us) + bolt model
+  // Virtual 3VDC 0.35W SMC S070B-R pilot coil (R=25.7 Ohm, ~117 mA @ 3V / ~144 mA @ 3.7V) + bolt model
   let coilCurrentMa = 0;
   let prevSolActive = false;
   let lastShotStartUs = -1;
@@ -130,7 +130,7 @@
             liveBps: obj.live_bps,
             peakBps: obj.peak_bps,
             battMv: obj.batt_mv,
-            fireMode: lastFireMode,
+            fireMode: obj.mode !== undefined ? Number(obj.mode) : lastFireMode,
             eyeHealth: obj.eye_health,
             lastFault: obj.fault,
             trigPulled: obj.trig !== 0,
@@ -216,7 +216,6 @@
     } else if (loaderMode === "empty") {
       ballPresent = false;
     } else {
-      const dropDelayUs = loaderMode === "force" ? 18000 : 85000;
       const inBoltClear = lastShotStartUs >= 0 && (nowUs - lastShotStartUs >= 3000) && (nowUs - lastShotStartUs < 11000);
       if (inBoltClear) {
         ballPresent = false;
@@ -225,7 +224,6 @@
       } else if (lastShotStartUs < 0) {
         ballPresent = true;
       }
-      void dropDelayUs;
     }
 
     const ambientAdc = sunlight ? 2200 : 120;
@@ -254,8 +252,8 @@
     }
     prevSolActive = out.solActive;
 
-    // SMC 5V RL coil current response (5V / 30 Ohm = 166.7 mA steady-state)
-    const targetMa = out.solActive ? (166.7 * (out.pwmPct / 100)) : 0;
+    // 3VDC 0.35W SMC S070B-R RL coil current response (R = 25.7 Ohm, scales with batteryMv)
+    const targetMa = out.solActive ? ((batteryMv / 25.7) * (out.pwmPct / 100)) : 0;
     coilCurrentMa += (targetMa - coilCurrentMa) * 0.65;
 
     if (!scopePaused) {
@@ -264,7 +262,7 @@
         trigDebounced: telem.trigPulled ? 1 : 0,
         eye: ballPresent ? 1 : 0,
         pwm: out.solActive ? out.pwmPct / 100 : 0,
-        ma: coilCurrentMa / 180,
+        ma: Math.min(1, coilCurrentMa / 200),
       });
       if (scopeBuf.length > SCOPE_LEN) scopeBuf.shift();
     }
@@ -364,7 +362,8 @@
       dwell_tenths_ms: cfg.dwell,
       fsdo_dwell_tenths_ms: cfg.fsdo_dwell,
       fsdo_idle_sec: cfg.fsdo_idle_s,
-      peak_hold_enable: cfg.peak_hold
+      peak_hold_enable: cfg.peak_hold,
+      hold_duty_pct: cfg.hold_duty
     };
     for (const [k, v] of Object.entries(map)) {
       const el = document.getElementById(`param_${k}`);
@@ -507,7 +506,6 @@
       stopHwPolling();
       await transport.disconnect();
       updateConnUi();
-      await syncParamsFromWasm();
     });
 
     document.getElementById("langSel").addEventListener("change", (e) => {
@@ -608,7 +606,8 @@
         cycle_inhibit_ms: obj.cycle_inhibit, eye_mode: obj.eye_mode,
         empty_time_tenths_ms: obj.empty_tm, bip_delay_tenths_ms: obj.bip,
         dwell_tenths_ms: obj.dwell, fsdo_dwell_tenths_ms: obj.fsdo_dwell,
-        fsdo_idle_sec: obj.fsdo_idle_s, peak_hold_enable: obj.peak_hold
+        fsdo_idle_sec: obj.fsdo_idle_s, peak_hold_enable: obj.peak_hold,
+        peak_time_tenths_ms: obj.peak_tm, hold_duty_pct: obj.hold_duty
       };
       for (const [k, v] of Object.entries(rev)) {
         if (v !== undefined) await runCmd(`SET ${k} ${v}`);

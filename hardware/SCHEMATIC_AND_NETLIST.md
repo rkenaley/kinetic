@@ -63,8 +63,8 @@ J2 (JST-ZH 1.5mm, 2-pin — SMC Solenoid)
   Pin 2 ──► SOL_DRAIN ──┬──► D1 Anode
                         └──► Q1.D (AO3400A SOT-23, N-MOSFET)
 
-SOL_PWM (XIAO D6 / GPIO16) ──► R1 (100Ω 0603) ──┬──► Q1.G (Gate)
-                                                └──► R2 (10kΩ 0603) ── GND
+SOL_PWM (XIAO D9 / GPIO20) ──┬──► R2 (10kΩ 0603) ── GND
+                             └──► R1 (100Ω 0603) ──► Q1.G (Gate)
 Q1.S (Source) ──► GND (wide return trace directly to C6 / J1 GND)
 ```
 
@@ -116,7 +116,7 @@ J5 (JST-ZH 1.5mm, 4-pin — Optional 0.91" 128x32 SSD1306 I2C OLED, addr 0x3C)
   Pin 4 (SDA) ──► I2C_SDA (XIAO D4 / GPIO22)
 
 BZ1 (Passive Piezo Buzzer, 5mm-9mm SMD or THT)
-  Pin 1 ◄── R10 (100Ω 0603) ◄── BUZZER (XIAO D9 / GPIO20)
+  Pin 1 ◄── R10 (100Ω 0603) ◄── BUZZER (XIAO D3 / GPIO21)
   Pin 2 ──► GND
 
 SW1 (Tournament Lock — Recessed SPDT Slide Switch or 2-pin jumper)
@@ -143,13 +143,13 @@ SW2 (Power / Menu Momentary Tact Switch)
 | `TRIGGER` | `U1.D2 (GPIO2)`, `J4.2`, `R9.2`, `C8.1` |
 | `I2C_SDA` | `U1.D4 (GPIO22)`, `J5.4` |
 | `I2C_SCL` | `U1.D5 (GPIO23)`, `J5.3` |
-| `SOL_PWM` | `U1.D6 (GPIO16)`, `R1.1` |
-| `SOL_GATE` | `R1.2`, `R2.1`, `Q1.G` |
+| `SOL_PWM` | `U1.D9 (GPIO20)`, `R1.1`, `R2.1` |
+| `SOL_GATE` | `R1.2`, `Q1.G` |
 | `SOL_DRAIN` | `Q1.D`, `D1.A`, `J2.2` |
 | `EYE_TX` | `U1.D7 (GPIO17)`, `R3.1` |
 | `EYE_TX_LED` | `R3.2`, `J3.1` |
 | `POWER_BTN` | `U1.D8 (GPIO19)`, `SW2.1` |
-| `BUZZER` | `U1.D9 (GPIO20)`, `R10.1` |
+| `BUZZER` | `U1.D3 (GPIO21)`, `R10.1` |
 | `BUZZER_DRV` | `R10.2`, `BZ1.1` |
 | `TOURNEY_LOCK` | `U1.D10 (GPIO18)`, `SW1.1` |
 | `SW_NODE` | `L1.2`, `U2.1`, `D2.A` (Variant B only) |

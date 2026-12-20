@@ -71,6 +71,14 @@ KINETIC_TEST(protocol_parses_commands_and_enforces_lock) {
     process_command_line("GET INFO\n", ctx, out, sizeof(out));
     CHECK(std::strstr(out, "\"fw\":\"kinetic-1.0.0\"") != nullptr);
 
+    process_command_line("GET CONFIG\n", ctx, out, sizeof(out));
+    CHECK(std::strstr(out, "\"hold_duty\":50") != nullptr);
+    CHECK(std::strstr(out, "\"peak_tm\":20") != nullptr);
+
+    process_command_line("GET TELEM\n", ctx, out, sizeof(out));
+    CHECK(std::strstr(out, "\"mode\":1") != nullptr);
+    CHECK(std::strstr(out, "\"profile\":0") != nullptr);
+
     process_command_line("SET dwell_tenths_ms 115\r\n", ctx, out, sizeof(out));
     CHECK(std::strcmp(out, "OK\n") == 0);
     CHECK(ctx.config_dirty);

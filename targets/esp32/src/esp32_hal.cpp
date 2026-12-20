@@ -35,7 +35,10 @@ bool read_active(int pin, bool active_low) {
 void Esp32BoardHal::solenoid_off_timer_cb(void* arg) {
     auto* self = static_cast<Esp32BoardHal*>(arg);
     if (self != nullptr) {
-        self->force_solenoid_off();
+        // Hardware backup shutoff from ESP_TIMER_TASK: zero LEDC duty without
+        // detaching periman or mutating main-loop non-atomic state.
+        ledcWrite(kPinSolenoid, 0);
+        self->emergency_cutoff_fired_ = true;
     }
 }
 
@@ -96,9 +99,26 @@ void Esp32BoardHal::init_hardware() {
 void Esp32BoardHal::set_sensor_modes(TriggerInputType trig_type,
                                      EyeHardwareType eye_hw,
                                      bool ambient_cancel) {
+    if (!sensor_modes_initialized_ || trig_type != trig_type_) {
+        if (trig_type == TriggerInputType::HallAnalog) {
+            detachInterrupt(digitalPinToInterrupt(kPinTrigger));
+            pinMode(kPinTrigger, INPUT);
+        } else {
+            pinMode(kPinTrigger, INPUT_PULLUP);
+            attachInterrupt(digitalPinToInterrupt(kPinTrigger), on_trigger_change, CHANGE);
+        }
+    }
+    if (!sensor_modes_initialized_ || eye_hw != eye_hw_) {
+        if (eye_hw == EyeHardwareType::ReflectiveAnalog) {
+            pinMode(kPinEyeRx, INPUT);
+        } else {
+            pinMode(kPinEyeRx, INPUT_PULLUP);
+        }
+    }
     trig_type_ = trig_type;
     eye_hw_ = eye_hw;
     eye_ambient_cancel_ = ambient_cancel;
+    sensor_modes_initialized_ = true;
 }
 
 TimestampUs Esp32BoardHal::micros() const {
@@ -141,14 +161,20 @@ HardwareInputs Esp32BoardHal::read_inputs() {
 }
 
 void Esp32BoardHal::force_solenoid_off() {
+    // CRITICAL (ESP32 Arduino v3/v4 periman): do NOT call digitalWrite() on an
+    // LEDC-attached pin, as periman detaches LEDC and disables all future shots!
     ledcWrite(kPinSolenoid, 0);
-    digitalWrite(kPinSolenoid, LOW);
     last_solenoid_active_ = false;
     last_pwm_pct_ = 0U;
+    emergency_cutoff_fired_ = false;
 }
 
 void Esp32BoardHal::apply_outputs(const HardwareOutputs& out) {
     auto* off_handle = static_cast<esp_timer_handle_t>(off_timer_);
+
+    if (emergency_cutoff_fired_) {
+        force_solenoid_off();
+    }
 
     if (out.solenoid_active) {
         if (!last_solenoid_active_ || out.solenoid_pwm_pct != last_pwm_pct_) {
@@ -196,21 +222,32 @@ void Esp32BoardHal::apply_outputs(const HardwareOutputs& out) {
 }
 
 void Esp32BoardHal::enter_deep_sleep() {
+    auto* off_handle = static_cast<esp_timer_handle_t>(off_timer_);
+    if (off_handle != nullptr) {
+        esp_timer_stop(off_handle);
+    }
     force_solenoid_off();
     digitalWrite(kPinEyeTx, LOW);
 #if !defined(KINETIC_BOARD_DEVKITC6)
     digitalWrite(kPinLedStatus, HIGH);
 #endif
+    // Wait for power button release before entering sleep so wake doesn't re-trigger immediately.
+    while (read_active(kPinPowerBtn, kPowerBtnActiveLow)) {
+        delay(10);
+    }
     // ESP32-C6 deep sleep only supports EXT1 GPIO wakeup on LP GPIOs (GPIO0..GPIO7).
     if constexpr (kPinPowerBtn >= 0 && kPinPowerBtn <= 7) {
         esp_sleep_enable_ext1_wakeup_io(1ULL << kPinPowerBtn, ESP_EXT1_WAKEUP_ANY_LOW);
         esp_deep_sleep_start();
     } else {
         // Fallback to light sleep when POWER_BTN is routed to an HP GPIO (e.g. XIAO D8/GPIO19).
-        // Route POWER_BTN to GPIO0..GPIO7 on the Milestone 5 carrier PCB for true deep-sleep wake.
         gpio_wakeup_enable(static_cast<gpio_num_t>(kPinPowerBtn), GPIO_INTR_LOW_LEVEL);
         esp_sleep_enable_gpio_wakeup();
         esp_light_sleep_start();
+        // Wait for wake button release before handing control back to main loop.
+        while (read_active(kPinPowerBtn, kPowerBtnActiveLow)) {
+            delay(10);
+        }
     }
 }
 

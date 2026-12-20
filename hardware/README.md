@@ -50,23 +50,23 @@ Use these conservative rules so the board clears **both** OSH Park 2-layer and J
 | `D0` | `GPIO0` (ADC1_CH0) | Yes | `BATT_ADC` | `100 kΩ / 100 kΩ` divider from `VBAT` |
 | `D1` | `GPIO1` (ADC1_CH1) | Yes | `EYE_RX` | `4.7 kΩ` pull-up to `3V3`; digital OR analog reflective |
 | `D2` | `GPIO2` (ADC1_CH2) | Yes | `TRIGGER` | Internal pull-up + `10 kΩ` ext / `10 nF` RC optional filter |
-| `D3` | `GPIO21` | No | *(spare / WS2812 DIN)* | Optional addressable status LED header |
+| `D3` | `GPIO21` | No | `BUZZER` | Passive piezo via `100 Ω` (inaudible to `<10 µs` reset blip) |
 | `D4` | `GPIO22` | No | `I2C_SDA` | Optional `0.91"` 128×32 SSD1306 OLED (`0x3C`) |
 | `D5` | `GPIO23` | No | `I2C_SCL` | Optional `0.91"` 128×32 SSD1306 OLED (`0x3C`) |
-| `D6` | `GPIO16` | No | `SOL_PWM` | `100 Ω` series → `AO3400A` gate + `10 kΩ` pulldown |
-| `D7` | `GPIO17` | No | `EYE_TX` | `150 Ω` current limit → IR emitter LED |
+| `D6` | `GPIO16` | No | **NC (`U0TXD`)** | **Kept unused** so ROM UART0 boot logs never glitch solenoid/IO |
+| `D7` | `GPIO17` | No | `EYE_TX` | `150 Ω` current limit → IR emitter LED (`U0RXD`, quiet at boot) |
 | `D8` | `GPIO19` | No | `POWER_BTN` | Active-LOW momentary button to `GND` |
-| `D9` | `GPIO20` | No | `BUZZER` | Passive piezo (via `100 Ω` series resistor) |
+| `D9` | `GPIO20` | No | **`SOL_PWM`** | `10 kΩ` pulldown `R2` + `100 Ω` `R1` → `AO3400A` gate (zero boot log!) |
 | `D10` | `GPIO18` | No | `TOURNEY_LOCK` | Recessed slide switch / 2-pin jumper to `GND` |
-| Bottom Pads | `BAT+ / BAT-` | — | `VBAT` / `GND` | Connect carrier `J1` (JST-PH 2.0 mm) to XIAO battery pads via pogo/castellated pads or short 28 AWG jumper! |
+| Thru-hole `BAT+ / BAT-` | `BAT+ / BAT-` | — | `VBAT` / `GND` | Thru-hole jumper pads inside `U1` footprint connect `J1` (JST-PH 2.0 mm) to XIAO underside battery pads |
 
 ## KiCad 10 DRC & Manufacturing Verification Status
 
 Generated and verified with **KiCad 10.0.9** (`kicad-cli pcb drc --refill-zones`):
-- **Board:** `26.0 × 44.0 × 1.6 mm`, **32 footprints**, **20 nets**, **312 track segments**, **48 vias**, dual **`F.Cu` + `B.Cu` `GND` copper pours**.
+- **Board:** `26.0 × 44.0 × 1.6 mm`, **34 footprints** (including DNP `C7`/`C8`, diode cathode bars, IC pin-1 dots, `+` polarity marks, and thru-hole `BAT+`/`BAT-` jumper taps), **20 nets**, **332 track segments**, **49 vias**, dual **`F.Cu` + `B.Cu` `GND` copper pours**.
 - **Unconnected items:** **`0`**
 - **Electrical / Clearance / Crossing / Short / Mask Bridge / Hole / Thermal / Silkscreen violations:** **`0`**
-- *(Only 32 benign `lib_footprint_issues` warnings remain because inline footprints `Kinetic:*` aren't registered in the user's global KiCad library table.)*
+- *(Only 34 benign `lib_footprint_issues` warnings remain because inline footprints `Kinetic:*` aren't registered in the user's global KiCad library table.)*
 
 > **Rebuilding / tweaking the PCB:** Run `py generate_kinetic_pcb.py` in `hardware/kicad/` (requires only Python stdlib) and re-run `kicad-cli pcb drc --refill-zones kinetic_carrier_revA.kicad_pcb`.
 >

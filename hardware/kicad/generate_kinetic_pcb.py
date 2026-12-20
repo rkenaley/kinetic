@@ -144,6 +144,7 @@ class PcbBuilder:
         y: float,
         pads: List[dict],
         silk_rect: Tuple[float, float, float, float] = None,
+        extra_silk: List[str] = None,
         ref_offset: Tuple[float, float] = (0.0, -1.6),
         show_ref: bool = True,
     ) -> None:
@@ -164,6 +165,8 @@ class PcbBuilder:
                 f'    (fp_rect (start {fmt(sx0)} {fmt(sy0)}) (end {fmt(sx1)} {fmt(sy1)}) '
                 f'(stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS") (uuid "{uid()}"))'
             )
+        if extra_silk:
+            lines.extend(extra_silk)
         for p in pads:
             pnum = str(p["num"])
             px, py = p["x"], p["y"]
@@ -604,10 +607,12 @@ def build_board() -> Tuple[PcbBuilder, List[str]]:
         )
 
     # U1: Seeed Studio XIAO ESP32-C6
+    # Left (top->bottom, pins 1..7): D0=BATT_ADC, D1=EYE_RX, D2=TRIGGER, D3=BUZZER, D4=I2C_SDA, D5=I2C_SCL, D6=NC (U0TXD!)
+    # Right (bottom->top, pins 8..14): D7=EYE_TX, D8=POWER_BTN, D9=SOL_PWM, D10=TOURNEY_LOCK, 3V3, GND, 5V=NC
     xiao_y0 = -7.62
     xiao_pads = []
-    left_nets = ["BATT_ADC", "EYE_RX", "TRIGGER", "", "I2C_SDA", "I2C_SCL", "SOL_PWM"]
-    right_nets = ["EYE_TX", "POWER_BTN", "BUZZER", "TOURNEY_LOCK", "3V3", "GND", ""]
+    left_nets = ["BATT_ADC", "EYE_RX", "TRIGGER", "BUZZER", "I2C_SDA", "I2C_SCL", ""]
+    right_nets = ["EYE_TX", "POWER_BTN", "SOL_PWM", "TOURNEY_LOCK", "3V3", "GND", ""]
     for i, net in enumerate(left_nets):
         xiao_pads.append({
             "num": str(i + 1), "x": -7.62, "y": xiao_y0 + i * 2.54,
@@ -620,8 +625,9 @@ def build_board() -> Tuple[PcbBuilder, List[str]]:
             "type": "thru_hole", "shape": "circle",
             "sx": 1.65, "sy": 1.65, "drill": 1.0, "net": net,
         })
-    xiao_pads.append({"num": "BAT+", "x": -2.5, "y": 0.0, "type": "smd", "shape": "roundrect", "sx": 1.8, "sy": 2.4, "net": "VBAT"})
-    xiao_pads.append({"num": "BAT-", "x": 2.5, "y": 0.0, "type": "smd", "shape": "roundrect", "sx": 1.8, "sy": 2.4, "net": "GND"})
+    # Underside SMD pads + through-hole jumper taps for BAT+ / BAT- (supports both reflow and pin-header builds)
+    xiao_pads.append({"num": "BAT+", "x": -2.5, "y": 0.0, "type": "thru_hole", "shape": "rect", "sx": 1.7, "sy": 1.7, "drill": 0.9, "net": "VBAT"})
+    xiao_pads.append({"num": "BAT-", "x": 2.5, "y": 0.0, "type": "thru_hole", "shape": "circle", "sx": 1.7, "sy": 1.7, "drill": 0.9, "net": "GND"})
 
     b.add_footprint(
         "U1", "XIAO_ESP32C6", "Seeed_XIAO_ESP32C6", 113.0, 111.5, xiao_pads,
@@ -633,15 +639,27 @@ def build_board() -> Tuple[PcbBuilder, List[str]]:
     b.add_footprint("SW1", "LOCK", "Switch_SPDT_Mini", 123.7, 111.2, smd_2pin(2.54, 1.3, 1.3, "TOURNEY_LOCK", "GND", horiz=False), ref_offset=(0.0, -2.5))
     b.add_footprint("SW2", "PWR", "Tact_3x4", 123.7, 117.2, smd_2pin(3.4, 1.2, 1.4, "POWER_BTN", "GND", horiz=False), show_ref=False)
 
-    # Left edge input conditioning
-    b.add_footprint("R5", "100k", "R_0603", 102.6, 105.6, smd_2pin(1.5, 0.8, 0.9, "VBAT", "BATT_ADC", horiz=False), show_ref=False)
-    b.add_footprint("R6", "100k", "R_0603", 102.6, 109.6, smd_2pin(1.5, 0.8, 0.9, "BATT_ADC", "GND", horiz=False), show_ref=False)
-    b.add_footprint("R4", "4.7k", "R_0603", 102.6, 113.8, smd_2pin(1.5, 0.8, 0.9, "EYE_RX", "3V3", horiz=False), show_ref=False)
-    b.add_footprint("R9", "10k", "R_0603", 102.6, 118.0, smd_2pin(1.5, 0.8, 0.9, "TRIGGER", "3V3", horiz=False), show_ref=False)
+    # Left edge input conditioning + optional DNP filter caps C7 (EYE_RX) & C8 (TRIGGER)
+    b.add_footprint("R5", "100k", "R_0603", 102.6, 105.4, smd_2pin(1.5, 0.8, 0.9, "VBAT", "BATT_ADC", horiz=False), show_ref=False)
+    b.add_footprint("R6", "100k", "R_0603", 102.6, 108.8, smd_2pin(1.5, 0.8, 0.9, "BATT_ADC", "GND", horiz=False), show_ref=False)
+    b.add_footprint("R4", "4.7k", "R_0603", 102.6, 112.2, smd_2pin(1.5, 0.8, 0.9, "EYE_RX", "3V3", horiz=False), show_ref=False)
+    b.add_footprint("C7", "100pF", "C_0603", 102.6, 115.4, smd_2pin(1.5, 0.8, 0.9, "EYE_RX", "GND", horiz=False), show_ref=False)
+    b.add_footprint("R9", "10k", "R_0603", 102.6, 118.6, smd_2pin(1.5, 0.8, 0.9, "TRIGGER", "3V3", horiz=False), show_ref=False)
+    b.add_footprint("C8", "1nF", "C_0603", 102.6, 121.6, smd_2pin(1.5, 0.8, 0.9, "TRIGGER", "GND", horiz=False), show_ref=False)
 
-    # Row 1 below XIAO (Y = 123.5..128.5): Variant B optional MT3608 Boost + JP1 jumper
-    b.add_footprint("JP1", "3V_BR", "SolderJumper_2P", 102.8, 123.6, smd_2pin(1.4, 0.9, 1.1, "VBAT", "VSOL"), ref_offset=(0.0, -1.3))
-    b.add_footprint("C1", "10uF", "C_0805", 102.8, 127.0, smd_2pin(1.9, 1.0, 1.2, "VBAT", "GND"), ref_offset=(0.0, -1.3))
+    # Row 1 below XIAO (Y = 124.2..128.4): Variant B optional MT3608 Boost + JP1 jumper
+    diode_cathode_bar = [
+        f'    (fp_line (start 0.75 -1.1) (end 0.75 1.1) (stroke (width 0.22) (type solid)) (layer "F.SilkS") (uuid "{uid()}"))',
+    ]
+    u2_pin1_dot = [
+        f'    (fp_circle (center -1.85 -1.55) (end -1.65 -1.55) (stroke (width 0.2) (type solid)) (fill solid) (layer "F.SilkS") (uuid "{uid()}"))',
+    ]
+    q1_pin1_dot = [
+        f'    (fp_circle (center -1.85 1.15) (end -1.70 1.15) (stroke (width 0.16) (type solid)) (fill solid) (layer "F.SilkS") (uuid "{uid()}"))',
+    ]
+
+    b.add_footprint("JP1", "3V_BR", "SolderJumper_2P", 102.8, 124.4, smd_2pin(1.4, 0.9, 1.1, "VBAT", "VSOL"), ref_offset=(0.0, 1.35))
+    b.add_footprint("C1", "10uF", "C_0805", 102.8, 127.4, smd_2pin(1.9, 1.0, 1.2, "VBAT", "GND"), ref_offset=(0.0, 1.55))
     b.add_footprint("L1", "4.7uH", "L_4x4mm", 108.0, 124.8, smd_2pin(3.2, 1.3, 3.0, "VBAT", "SW_NODE"), show_ref=False)
     b.add_footprint(
         "U2", "MT3608", "SOT-23-6", 113.8, 124.8,
@@ -653,17 +671,18 @@ def build_board() -> Tuple[PcbBuilder, List[str]]:
             {"num": "5", "x": 1.35, "y": 0.0, "type": "smd", "shape": "roundrect", "sx": 0.95, "sy": 0.55, "net": "VBAT"},
             {"num": "6", "x": 1.35, "y": -0.95, "type": "smd", "shape": "roundrect", "sx": 0.95, "sy": 0.55, "net": ""},
         ],
+        extra_silk=u2_pin1_dot,
         ref_offset=(0.0, -2.0),
     )
-    b.add_footprint("D2", "SS34", "D_SMA", 120.2, 124.8, smd_2pin(4.0, 1.7, 1.6, "SW_NODE", "VSOL"), ref_offset=(0.0, -1.7))
+    b.add_footprint("D2", "SS34", "D_SMA", 120.2, 124.8, smd_2pin(4.0, 1.7, 1.6, "SW_NODE", "VSOL"), extra_silk=diode_cathode_bar, ref_offset=(0.0, -1.7))
     b.add_footprint("C3", "22uF", "C_0805", 108.0, 128.4, smd_2pin(1.9, 1.0, 1.2, "VBAT", "GND"), show_ref=False)
     b.add_footprint("C4", "22uF", "C_0805", 120.2, 128.2, smd_2pin(1.9, 1.0, 1.2, "VSOL", "GND"), show_ref=False)
     b.add_footprint("R7", "90.9k", "R_0603", 113.8, 127.6, smd_2pin(1.5, 0.8, 0.9, "BOOST_FB", "VSOL"), show_ref=False)
     b.add_footprint("R8", "10.0k", "R_0603", 113.8, 129.8, smd_2pin(1.5, 0.8, 0.9, "BOOST_FB", "GND"), show_ref=False)
 
-    # Row 2 (Y = 131.5..133.5): Solenoid driver Q1/D1/R1/R2 + eye/buzzer passives
+    # Row 2 (Y = 131.5..133.5): Solenoid driver Q1/D1/R1/R2 (R2 pulldown on MCU side SOL_PWM!) + eye/buzzer passives
     b.add_footprint("R1", "100R", "R_0603", 102.6, 130.6, smd_2pin(1.5, 0.8, 0.9, "SOL_PWM", "SOL_GATE"), show_ref=False)
-    b.add_footprint("R2", "10k", "R_0603", 102.6, 133.0, smd_2pin(1.5, 0.8, 0.9, "SOL_GATE", "GND"), show_ref=False)
+    b.add_footprint("R2", "10k", "R_0603", 102.6, 133.0, smd_2pin(1.5, 0.8, 0.9, "SOL_PWM", "GND"), show_ref=False)
     b.add_footprint(
         "Q1", "AO3400A", "SOT-23", 107.2, 132.0,
         [
@@ -671,9 +690,10 @@ def build_board() -> Tuple[PcbBuilder, List[str]]:
             {"num": "2", "x": 0.95, "y": 1.0, "type": "smd", "shape": "roundrect", "sx": 0.8, "sy": 0.9, "net": "GND"},
             {"num": "3", "x": 0.0, "y": -1.0, "type": "smd", "shape": "roundrect", "sx": 0.8, "sy": 0.9, "net": "SOL_DRAIN"},
         ],
+        extra_silk=q1_pin1_dot,
         ref_offset=(0.0, -2.0),
     )
-    b.add_footprint("D1", "SS14", "D_SMA", 113.5, 132.4, smd_2pin(4.0, 1.7, 1.6, "SOL_DRAIN", "VSOL"), ref_offset=(0.0, -1.6))
+    b.add_footprint("D1", "SS14", "D_SMA", 113.5, 132.4, smd_2pin(4.0, 1.7, 1.6, "SOL_DRAIN", "VSOL"), extra_silk=diode_cathode_bar, ref_offset=(0.0, 1.65))
     b.add_footprint("C6", "47uF", "C_1206", 119.8, 131.0, smd_2pin(2.8, 1.2, 1.6, "VSOL", "GND"), show_ref=False)
     b.add_footprint("R3", "150R", "R_0603", 123.6, 129.6, smd_2pin(1.5, 0.8, 0.9, "EYE_TX", "EYE_TX_LED"), show_ref=False)
     b.add_footprint("R10", "100R", "R_0603", 123.6, 132.0, smd_2pin(1.5, 0.8, 0.9, "BUZZER", "BUZZER_DRV"), show_ref=False)
@@ -685,6 +705,8 @@ def build_board() -> Tuple[PcbBuilder, List[str]]:
     b.add_footprint("J5", "OLED", "JST_ZH_4P", 121.0, 136.6, tht_header(4, 1.5, ["GND", "3V3", "I2C_SCL", "I2C_SDA"]), ref_offset=(0.0, -1.5))
 
     # Row 4 (Y = 140.8): LiPo (J1), Solenoid (J2), Eyes (J3)
+    b.add_silk_text("+", 101.8, 140.8, size=0.9, thick=0.16)
+    b.add_silk_text("+", 110.2, 140.8, size=0.9, thick=0.16)
     b.add_footprint("J1", "LIPO", "JST_PH_2P", 104.5, 140.8, tht_header(2, 2.0, ["VBAT", "GND"], pad_w=1.25, pad_h=1.65, drill=0.8), ref_offset=(0.0, -1.6))
     b.add_footprint("J2", "SOL", "JST_ZH_2P", 112.5, 140.8, tht_header(2, 1.5, ["VSOL", "SOL_DRAIN"]), ref_offset=(0.0, -1.5))
     b.add_footprint("J3", "EYES", "JST_ZH_4P", 121.0, 140.8, tht_header(4, 1.5, ["EYE_TX_LED", "GND", "EYE_RX", "3V3"]), ref_offset=(0.0, -1.5))

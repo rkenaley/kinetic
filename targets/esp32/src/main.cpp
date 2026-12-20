@@ -188,6 +188,13 @@ void loop() {
             g_buzzer.silence();
             g_oled.set_power(false);
             g_hal.enter_deep_sleep();
+            // If light-sleep fallback returned without rebooting, cleanly restore wake state.
+            const kinetic::TimestampUs wake_us = g_hal.micros();
+            g_engine.init(wake_us);
+            g_oled.set_power(true);
+            g_buzzer.play(kinetic::esp32::BuzzerCue::Boot, wake_us);
+            g_last_save_check_us = wake_us;
+            g_last_oled_us = wake_us;
         }
     }
 }
