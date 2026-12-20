@@ -1,0 +1,34 @@
+Designator,Qty,Value_or_Part,Package,Populate,Example_MPN,Notes,Est_Unit_USD
+U1,1,Seeed Studio XIAO ESP32-C6,Module (21x17.5mm),YES,113991254,Sold separately (~$5.20-$6.00); solder via headers/castellations,5.50
+J1,1,JST-PH 2-pin Vertical,PH-2P-2.0mm,YES,B2B-PH-K-S,1S 3.7V LiPo battery input (verify polarity!),0.15
+J2,1,JST-ZH 2-pin Vertical,ZH-2P-1.5mm,YES,B2B-ZR,5V/6V/9V SMC solenoid output,0.12
+J3,1,JST-ZH 4-pin Vertical,ZH-4P-1.5mm,YES,B4B-ZR,IR breech eyes (TX+/GND/RX+/3V3),0.15
+J4,1,JST-ZH 3-pin Vertical,ZH-3P-1.5mm,YES,B3B-ZR,Trigger input (3V3/SIG/GND),0.13
+J5,1,JST-ZH 4-pin Vertical,ZH-4P-1.5mm,OPT,B4B-ZR,Optional 0.91in SSD1306 128x32 I2C OLED header,0.15
+Q1,1,AO3400A (N-MOSFET 30V 5.7A),SOT-23,YES,AO3400A,Low-side solenoid switch,0.08
+D1,1,SS14 (Schottky 40V 1A),SMA (DO-214AC),YES,SS14,Mandatory solenoid flyback clamp diode,0.06
+R1,1,100 ohm 1%,0603,YES,RC0603FR-07100RL,MOSFET gate series resistor,0.01
+R2,1,10k ohm 1%,0603,YES,RC0603FR-0710KL,MOSFET gate pulldown,0.01
+R3,1,150 ohm 1%,0603,YES,RC0603FR-07150RL,IR eye emitter current limiter (~13mA @ 3.3V),0.01
+R4,1,4.7k ohm 1%,0603,YES,RC0603FR-074K7L,IR eye receiver pull-up to 3V3,0.01
+R5,1,100k ohm 1%,0603,YES,RC0603FR-07100KL,Battery ADC divider top (2.0x ratio),0.01
+R6,1,100k ohm 1%,0603,YES,RC0603FR-07100KL,Battery ADC divider bottom (2.0x ratio),0.01
+R9,1,10k ohm 1%,0603,OPT,RC0603FR-0710KL,Optional external trigger pull-up,0.01
+R10,1,100 ohm 1%,0603,YES,RC0603FR-07100RL,Piezo buzzer current-limit resistor,0.01
+C1,1,10uF 16V X5R,0805,YES,CL21A106KOQNNNE,VBAT local decoupling,0.04
+C6,1,47uF 16V (or 25V for 9V),1206 or Elec 5x5.4mm,YES,GRM31CR61C476ME44L,Solenoid rail bulk hold-up cap,0.18
+C7,1,100pF 50V C0G,0603,DNP,CC0603JRNPO9BN101,Optional eye RF filter cap,0.01
+C8,1,1nF 50V C0G,0603,DNP,CC0603JRNPO9BN102,Optional trigger debounce cap,0.01
+BZ1,1,Passive Piezo Buzzer 3.3V,SMD 5x5mm or TH 9mm,OPT,MLT-5020,Optional audio cues,0.25
+SW1,1,SPDT Slide Switch (Lock),SMD mini or 2-pin hdr,YES,SS-12D00G3,Hardware tournament lock,0.15
+SW2,1,Tact Switch 3x4mm,SMD,YES,TS-1187A,Power / menu momentary button,0.08
+JP1,1,Solder Jumper 2-pad,JP_0603,OPEN,SOLDER_BRIDGE,MUST BE OPEN for Variant B boosted rail!,0.00
+U2,1,MT3608 Boost IC (1.2MHz),SOT-23-6,YES,MT3608,2-24V in / up to 28V out / 4A switch,0.15
+L1,1,4.7uH 2A Shielded Inductor,SMD 4x4mm,YES,NR4018T4R7M,Boost power inductor,0.22
+D2,1,SS34 Schottky 40V 3A,SMA (DO-214AC),YES,SS34,Boost catch diode,0.08
+R7,1,73.2k (5V) / 90.9k (6V) / 140k (9V),0603,YES,RC0603FR-0790K9L,Boost top FB resistor (1%): 5V=73.2k / 6V=90.9k / 9V=140k,0.01
+R8,1,10.0k ohm 1%,0603,YES,RC0603FR-0710KL,Boost bottom FB resistor (1%),0.01
+C3,1,22uF 16V X5R,0805,YES,CL21A226MOQNNNE,Boost input capacitor,0.08
+C4,1,22uF 25V X5R,0805,YES,CL21A226MAYNNNE,Boost output capacitor,0.10
+C5,1,100nF 25V X7R,0603,YES,CL10B104KA8NNNC,Boost HF bypass capacitor,0.02
+OLED1,1,0.91in 128x32 SSD1306 I2C,Module (0x3C),OPT,GENERIC_SSD1306_128x32,Optional commodity OLED plug-in via J5,2.50

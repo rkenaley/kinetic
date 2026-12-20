@@ -1,31 +1,37 @@
-#include <assert.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "kinetic/kinetic_c.h"
 
+#define CHECK(cond)                                                          \
+    do {                                                                     \
+        if (!(cond)) {                                                       \
+            fprintf(stderr, "CHECK failed at line %d: %s\n", __LINE__, #cond); \
+            return 1;                                                        \
+        }                                                                    \
+    } while (0)
+
 int main(void) {
-    assert(sizeof(kinetic_inputs_t) == 12U);
-    assert(sizeof(kinetic_outputs_t) == 24U);
-    assert(sizeof(kinetic_telem_snapshot_t) == 36U);
-    assert(strcmp(kinetic_version(), "kinetic-1.0.0") == 0);
+    CHECK(sizeof(kinetic_inputs_t) == 12U);
+    CHECK(sizeof(kinetic_outputs_t) == 24U);
+    CHECK(sizeof(kinetic_telem_snapshot_t) == 36U);
+    CHECK(strcmp(kinetic_version(), "kinetic-1.0.0") == 0);
 
     /* 1. Zero-heap in-place allocation test */
     uint8_t stack_buf[4096];
     const size_t need = kinetic_engine_sizeof();
     const size_t align = kinetic_engine_alignof();
-    assert(need > 0U && need <= sizeof(stack_buf) - 64U);
+    CHECK(need > 0U && need <= sizeof(stack_buf) - 64U);
     uintptr_t raw = (uintptr_t)stack_buf;
     uintptr_t aligned = (raw + (align - 1U)) & ~(uintptr_t)(align - 1U);
 
     kinetic_engine_t* eng = kinetic_engine_init_in_place((void*)aligned, need, 0ULL);
-    assert(eng != NULL);
+    CHECK(eng != NULL);
 
     char resp[512];
     size_t n = kinetic_engine_handle_cmd(eng, 0ULL, "GET INFO", resp, sizeof(resp));
-    assert(n > 0U && strstr(resp, "\"fw\":\"kinetic-1.0.0\"") != NULL);
+    CHECK(n > 0U && strstr(resp, "\"fw\":\"kinetic-1.0.0\"") != NULL);
 
     /* 2. 4-pull NXL string via pure C99 loop */
     uint64_t shot_times[16];
@@ -51,44 +57,44 @@ int main(void) {
         kinetic_outputs_t out;
         kinetic_engine_tick(eng, t, &in, &out);
         if (out.solenoid_active && !prev_sol) {
-            assert(shot_count < 16U);
+            CHECK(shot_count < 16U);
             shot_times[shot_count++] = t;
         }
         prev_sol = out.solenoid_active;
     }
 
-    assert(shot_count >= 5U);
+    CHECK(shot_count >= 5U);
     for (size_t i = 1U; i < shot_count; ++i) {
-        assert(shot_times[i] - shot_times[i - 1U] >= 95239ULL);
+        CHECK(shot_times[i] - shot_times[i - 1U] >= 95239ULL);
     }
-    assert(shot_times[shot_count - 1U] <= 780000ULL);
+    CHECK(shot_times[shot_count - 1U] <= 780000ULL);
 
     kinetic_telem_snapshot_t telem;
     kinetic_engine_get_telem(eng, 900000ULL, &telem);
-    assert(telem.session_shots == (uint32_t)shot_count);
-    assert(telem.ramping_active == 0U);
+    CHECK(telem.session_shots == (uint32_t)shot_count);
+    CHECK(telem.ramping_active == 0U);
 
     /* Tournament lock blocks ROF writes */
     kinetic_engine_handle_cmd(eng, 900000ULL, "SET rof_cap_eyes_on_tenths 180", resp, sizeof(resp));
-    assert(strcmp(resp, "ERR TOURNEY_LOCKED\n") == 0);
+    CHECK(strcmp(resp, "ERR TOURNEY_LOCKED\n") == 0);
 
     kinetic_engine_deinit_in_place(eng);
 
     /* 3. Heap create + config export/import roundtrip */
     kinetic_engine_t* heap_eng = kinetic_engine_create(0ULL);
-    assert(heap_eng != NULL);
+    CHECK(heap_eng != NULL);
     kinetic_engine_handle_cmd(heap_eng, 0ULL, "SET dwell_tenths_ms 135", resp, sizeof(resp));
-    assert(strcmp(resp, "OK\n") == 0);
+    CHECK(strcmp(resp, "OK\n") == 0);
 
     const size_t blob_sz = kinetic_config_blob_size();
     uint8_t* blob = (uint8_t*)malloc(blob_sz);
-    assert(blob != NULL);
-    assert(kinetic_engine_export_config(heap_eng, blob, blob_sz) == 1);
+    CHECK(blob != NULL);
+    CHECK(kinetic_engine_export_config(heap_eng, blob, blob_sz) == 1);
 
     kinetic_engine_reset(heap_eng, 0ULL);
-    assert(kinetic_engine_import_config(heap_eng, blob, blob_sz, 0ULL) == 1);
+    CHECK(kinetic_engine_import_config(heap_eng, blob, blob_sz, 0ULL) == 1);
     kinetic_engine_handle_cmd(heap_eng, 0ULL, "GET CONFIG", resp, sizeof(resp));
-    assert(strstr(resp, "\"dwell\":135") != NULL);
+    CHECK(strstr(resp, "\"dwell\":135") != NULL);
 
     free(blob);
     kinetic_engine_destroy(heap_eng);
