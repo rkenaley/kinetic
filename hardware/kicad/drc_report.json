@@ -1,0 +1,517 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-20T17:38:13",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "kinetic_carrier_revA.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 102.2,
+                        "y": 102.5
+                    },
+                    "uuid": "ea631f4e-8a1b-4cc7-b440-f72fe518080d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 123.8,
+                        "y": 102.5
+                    },
+                    "uuid": "cb917be4-3d9e-4d39-9f41-7e01fd801c67"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 113.0,
+                        "y": 111.5
+                    },
+                    "uuid": "bf39d696-ec64-44f1-b691-e19d95ca599a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 123.7,
+                        "y": 111.2
+                    },
+                    "uuid": "9512ee39-8f61-43b1-b4b8-2a6f417d7b99"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 123.7,
+                        "y": 117.2
+                    },
+                    "uuid": "da6f692b-70e0-435a-a248-1be9ef79f69c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 105.6
+                    },
+                    "uuid": "d9693aeb-22a7-4763-833e-e31826680a8b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 109.6
+                    },
+                    "uuid": "56ec3ac0-e1e5-4acb-bc6a-a6c75b9a4db3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 113.8
+                    },
+                    "uuid": "5af4f9d0-b809-4c12-86ce-8fd544dbf7f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 118.0
+                    },
+                    "uuid": "c851839f-dc34-4d63-bc0f-0f001cfad16b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint JP1",
+                    "pos": {
+                        "x": 102.8,
+                        "y": 123.6
+                    },
+                    "uuid": "872cb4a3-d525-4e7a-9389-28607dc5015a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 102.8,
+                        "y": 127.0
+                    },
+                    "uuid": "4f5164af-dc70-4d0a-a493-231c2be08d7f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 124.8
+                    },
+                    "uuid": "bf7a6f2e-7831-4e6a-8490-ee5b58e67c2a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 113.8,
+                        "y": 124.8
+                    },
+                    "uuid": "9db59838-9b8a-4968-88ca-7bc5445cbe7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 120.2,
+                        "y": 124.8
+                    },
+                    "uuid": "6fd27530-1c8e-4c4f-9ee1-6ff77313a70e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 128.4
+                    },
+                    "uuid": "82b3b97c-4ecb-4315-b981-0c9514522391"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 120.2,
+                        "y": 128.2
+                    },
+                    "uuid": "3c0cb922-b9f3-45a5-bbe4-65c1e4d1eecd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 113.8,
+                        "y": 127.6
+                    },
+                    "uuid": "98d89c67-3c79-461c-982d-c5e62824c7cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 113.8,
+                        "y": 129.8
+                    },
+                    "uuid": "d600fb8d-726a-43be-ab37-7e6fdf62b695"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 130.6
+                    },
+                    "uuid": "8b3ece24-233f-4075-8f15-2b5022c5a8c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 133.0
+                    },
+                    "uuid": "9c22e509-afdc-4737-9c23-1b82662ccdcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 107.2,
+                        "y": 132.0
+                    },
+                    "uuid": "48403b40-6929-4c1a-ad7c-dd020a652de6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 132.4
+                    },
+                    "uuid": "262536d3-844a-48fb-83de-f42a3c226f8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint C6",
+                    "pos": {
+                        "x": 119.8,
+                        "y": 131.0
+                    },
+                    "uuid": "6a1eaee1-c79b-4d66-ab13-552920d40a5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 123.6,
+                        "y": 129.6
+                    },
+                    "uuid": "5701e3de-6478-4e18-8556-b6c48c4283cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 123.6,
+                        "y": 132.0
+                    },
+                    "uuid": "3ceb4eed-01fa-42e1-ab7f-814769072dfe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 119.8,
+                        "y": 133.4
+                    },
+                    "uuid": "86fb4438-6417-4087-8176-84d8fadd3ee7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 104.8,
+                        "y": 136.6
+                    },
+                    "uuid": "b07f43c3-388e-4c61-b6e8-01206eb5a7ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint BZ1",
+                    "pos": {
+                        "x": 113.0,
+                        "y": 136.6
+                    },
+                    "uuid": "20965721-285c-4d5d-ab73-9c40bdb70cfd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 121.0,
+                        "y": 136.6
+                    },
+                    "uuid": "7c35091c-9f16-49f2-bfe1-a12b5144e6d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 104.5,
+                        "y": 140.8
+                    },
+                    "uuid": "4fd3d58e-48d7-4b56-8311-7659f20091dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 140.8
+                    },
+                    "uuid": "abf6633d-2ddc-41b1-b853-d6d290853d92"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Kinetic'",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 121.0,
+                        "y": 140.8
+                    },
+                    "uuid": "36eff2f8-df0c-4d05-84fb-f27eca330a0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

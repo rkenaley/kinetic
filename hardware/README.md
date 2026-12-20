@@ -20,6 +20,10 @@ Tiny, hand-solderable **2-layer carrier PCB (`26.0 × 44.0 × 1.6 mm`)** for the
 - **[BOM_variant_A_3v_direct.csv](BOM_variant_A_3v_direct.csv)** — Direct 3 V SMC bill of materials.
 - **[BOM_variant_B_5v_6v_boost.csv](BOM_variant_B_5v_6v_boost.csv)** — Boosted 5 V / 6 V / 9 V SMC bill of materials.
 - **`cad/build_carrier_envelope.py`** — Parametric Build123d 3D mechanical model & clearance script (`kinetic_carrier_revA.step` / `.stl` + 4-view render).
+- **`kicad/kinetic_carrier_revA.kicad_pcb`** — Native **KiCad 10** 2-layer PCB (ready for direct drag-and-drop upload to **OSH Park**!).
+- **`kicad/kinetic_carrier_revA_gerbers.zip`** & **`kicad/gerbers/`** — Complete Gerber + Excellon drill pack (ready for **JLCPCB / PCBWay / OSH Park**).
+- **`kicad/kinetic_carrier_revA_pcb.step`** & **`kicad/kinetic_carrier_revA_pcb_3d.png`** — KiCad 10 exported 3D board geometry and rendered top view.
+- **`kicad/generate_kinetic_pcb.py`** — Deterministic stdlib-only generator + 2-layer A* router so anyone can fork dimensions/nets cleanly.
 
 ## OSH Park & JLCPCB 2-Layer Manufacturing Rules
 
@@ -56,9 +60,17 @@ Use these conservative rules so the board clears **both** OSH Park 2-layer and J
 | `D10` | `GPIO18` | No | `TOURNEY_LOCK` | Recessed slide switch / 2-pin jumper to `GND` |
 | Bottom Pads | `BAT+ / BAT-` | — | `VBAT` / `GND` | Connect carrier `J1` (JST-PH 2.0 mm) to XIAO battery pads via pogo/castellated pads or short 28 AWG jumper! |
 
-## Status of KiCad `.kicad_pcb` & Gerbers
+## KiCad 10 DRC & Manufacturing Verification Status
 
-KiCad (`kicad-cli` / `pcbnew`) is not installed on this machine yet, so this pack intentionally provides **verified netlist, `MT3608` math, dual BOMs, harness pinouts, and a real Build123d 3D `.STEP` envelope** — without emitting an unverified `.kicad_pcb`. Once KiCad is installed locally, we can generate the native `.kicad_pcb`, run real `kicad-cli` DRC (`violation_count == 0`, `unconnected_count == 0`), and export OSH Park / JLCPCB Gerbers + drill files.
+Generated and verified with **KiCad 10.0.9** (`kicad-cli pcb drc --refill-zones`):
+- **Board:** `26.0 × 44.0 × 1.6 mm`, **32 footprints**, **20 nets**, **312 track segments**, **48 vias**, dual **`F.Cu` + `B.Cu` `GND` copper pours**.
+- **Unconnected items:** **`0`**
+- **Electrical / Clearance / Crossing / Short / Mask Bridge / Hole / Thermal / Silkscreen violations:** **`0`**
+- *(Only 32 benign `lib_footprint_issues` warnings remain because inline footprints `Kinetic:*` aren't registered in the user's global KiCad library table.)*
+
+> **Rebuilding / tweaking the PCB:** Run `py generate_kinetic_pcb.py` in `hardware/kicad/` (requires only Python stdlib) and re-run `kicad-cli pcb drc --refill-zones kinetic_carrier_revA.kicad_pcb`.
+>
+> **Ordering:** Upload **`hardware/kicad/kinetic_carrier_revA.kicad_pcb`** directly to **OSH Park**, or upload **`hardware/kicad/kinetic_carrier_revA_gerbers.zip`** to **JLCPCB / PCBWay** (2-layer, `1.6 mm` FR-4, `1 oz` copper).
 
 ## Bench Bring-Up Checklist
 

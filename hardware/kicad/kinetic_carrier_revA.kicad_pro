@@ -1,0 +1,13 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.2,
+        "min_via_diameter": 0.55,
+        "min_via_annular_width": 0.12
+      }
+    }
+  },
+  "meta": {"filename": "kinetic_carrier_revA.kicad_pro", "version": 1}
+}
